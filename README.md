@@ -1,6 +1,6 @@
 # Top-Down Racing
 
-Programming II final project (Fall 2026). A two player top-down racing game made with Java and JavaFX.
+ A two player top-down racing game made with Java and JavaFX.
 
 Both players race on the same keyboard. Pick a vehicle each, choose the number of laps and the first one to finish them wins.
 
@@ -13,8 +13,6 @@ You need JDK 17 or newer and Maven. JavaFX is downloaded by Maven, nothing to in
 ```
 mvn javafx:run
 ```
-
-In IntelliJ you can also open the folder as a Maven project and run the `javafx:run` goal from the Maven tab.
 
 ## Controls
 
@@ -56,7 +54,7 @@ src/main/java/racing
         MenuScreen, RaceScreen, PlayerHud
 ```
 
-There is a longer explanation in [docs/Project_Report.pdf](docs/Project_Report.pdf).
+
 
 ## Bonus
 
