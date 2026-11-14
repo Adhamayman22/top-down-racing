@@ -6,7 +6,6 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
-import javafx.scene.control.ProgressBar;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -65,37 +64,33 @@ public class MenuScreen {
         Label name = new Label(playerName);
         name.setStyle("-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: " + color + ";");
 
-        ProgressBar speedBar = new ProgressBar();
-        ProgressBar accelBar = new ProgressBar();
-        ProgressBar handlingBar = new ProgressBar();
-        Label special = new Label();
-        special.setWrapText(true);
-        special.setMinHeight(40);
-        special.setStyle("-fx-text-fill: #f1c40f; -fx-font-size: 13px;");
+        Label speedValue = new Label();
+        Label accelValue = new Label();
+        Label handlingValue = new Label();
 
         GridPane stats = new GridPane();
-        stats.setHgap(10);
+        stats.setHgap(30);
         stats.setVgap(8);
-        addStatRow(stats, 0, "Top speed", speedBar);
-        addStatRow(stats, 1, "Acceleration", accelBar);
-        addStatRow(stats, 2, "Handling", handlingBar);
+        stats.setAlignment(Pos.CENTER);
+        addStatRow(stats, 0, "Top speed", speedValue);
+        addStatRow(stats, 1, "Acceleration", accelValue);
+        addStatRow(stats, 2, "Handling", handlingValue);
 
         box.getItems().addAll(Garage.VEHICLE_NAMES);
         box.setPrefWidth(200);
         box.valueProperty().addListener((obs, old, chosen) -> {
             // make a throwaway vehicle just to read its numbers
             Vehicle v = Garage.create(chosen);
-            speedBar.setProgress(v.getMaxSpeed() / 360);
-            accelBar.setProgress(v.getAcceleration() / 250);
-            handlingBar.setProgress(v.getHandling() / 10);
-            special.setText(v.getSpecialEffect());
+            speedValue.setText(Math.round(v.getMaxSpeed() * 0.6) + " km/h");
+            accelValue.setText(String.valueOf(Math.round(v.getAcceleration())));
+            handlingValue.setText(Math.round(v.getHandling()) + " / 10");
         });
         box.setValue(Garage.VEHICLE_NAMES[0]);
 
         Label keys = new Label(controls);
         keys.setStyle("-fx-text-fill: #bbbbbb; -fx-font-size: 12px;");
 
-        VBox card = new VBox(12, name, box, stats, special, keys);
+        VBox card = new VBox(16, name, box, stats, keys);
         card.setAlignment(Pos.TOP_CENTER);
         card.setPadding(new Insets(20));
         card.setPrefWidth(340);
@@ -103,12 +98,12 @@ public class MenuScreen {
         return card;
     }
 
-    private void addStatRow(GridPane grid, int row, String text, ProgressBar bar) {
+    private void addStatRow(GridPane grid, int row, String text, Label value) {
         Label label = new Label(text);
-        label.setStyle("-fx-text-fill: white; -fx-font-size: 14px;");
-        bar.setPrefWidth(170);
+        label.setStyle("-fx-text-fill: white; -fx-font-size: 15px;");
+        value.setStyle("-fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold;");
         grid.add(label, 0, row);
-        grid.add(bar, 1, row);
+        grid.add(value, 1, row);
     }
 
     public Scene getScene() {

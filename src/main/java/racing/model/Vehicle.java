@@ -35,7 +35,7 @@ public abstract class Vehicle {
     // what happens to this vehicle when it hits an obstacle
     public abstract void onCollision();
 
-    // short text shown in the menu
+    // short description of what makes this vehicle different
     public abstract String getSpecialEffect();
 
     public void accelerate(double dt) {
