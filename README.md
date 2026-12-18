@@ -54,7 +54,7 @@ src/main/java/racing
         MenuScreen, RaceScreen, PlayerHud
 ```
 Each commit : 
-Ziad Mohamed : track.java , TrackObject.java
+Ziad Mohamed : track.java , TrackObject.java ;
 
 
 
