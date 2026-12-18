@@ -53,6 +53,8 @@ src/main/java/racing
     ui/                  JavaFX screens
         MenuScreen, RaceScreen, PlayerHud
 ```
+Each commit : 
+Ziad Mohamed : track.java , TrackObject.java
 
 
 
