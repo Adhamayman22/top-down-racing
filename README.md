@@ -14,6 +14,18 @@ You need JDK 17 or newer and Maven. JavaFX is downloaded by Maven, nothing to in
 mvn javafx:run
 ```
 
+### Windows setup tips
+
+Check that Java and Maven are available in your terminal:
+
+```powershell
+java -version
+javac -version
+mvn -version
+```
+
+If Maven is not recognized, add the folder containing `mvn.cmd` to your Windows user Path. Close all VS Code windows and reopen VS Code so the terminal picks up the updated Path.
+
 ## Controls
 
 |            | Player 1 | Player 2    |
